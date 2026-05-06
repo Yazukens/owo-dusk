@@ -426,8 +426,12 @@ class Captcha(commands.Cog):
                             print("stopping code.... Reason -> Failed Hcaptcha attempt")
                             os._exit(0)
                         else:
-                            balance = self.bot.captcha_handler.balance
-                            solves_left = balance // 30
+                            handler = self.bot.captcha_handler
+                            balance = handler.balance
+                            if hasattr(handler, "solves_left"):
+                                solves_left = handler.solves_left
+                            else:
+                                solves_left = balance // 30
 
                             await self.bot.log(
                                 f"solved, {solves_left} solves left (balance: {balance})",

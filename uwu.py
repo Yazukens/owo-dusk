@@ -49,7 +49,8 @@ from utils.misspell import misspell_word
 from utils.notification import notify
 from utils.webhook import webhookSender
 from utils.database import databaseWorker
-from utils.captcha_solver.yescaptcha import captchaClient
+from utils.captcha_solver.yescaptcha import captchaClient as YesCaptchaClient
+from utils.captcha_solver.nopecha import captchaClient as NopechaClient
 
 
 """Cntrl+c detect"""
@@ -1834,20 +1835,36 @@ if __name__ == "__main__":
             style="red1",
         )
         if captcha_settings_dict["hcaptcha_solver"]["enabled"]:
-            # Setup hcaptcha solver..
-            hcaptcha_solver = captchaClient(captcha_settings_dict["hcaptcha_solver"]["api_key"])
-            if hcaptcha_solver.balance == 0:
-                console.print(
-                    "Yescaptcha API has no balance...",
-                    style="red1",
-                )
-                os._exit(0)
+            solver_name = captcha_settings_dict["hcaptcha_solver"].get("solver", "yescaptcha")
+            api_key = captcha_settings_dict["hcaptcha_solver"]["api_key"]
+            if solver_name == "nopecha":
+                hcaptcha_solver = NopechaClient(api_key)
+                if hcaptcha_solver.balance == 0:
+                    console.print(
+                        "Nopecha API has no credits...",
+                        style="red1",
+                    )
+                    os._exit(0)
+                else:
+                    bal = hcaptcha_solver.balance
+                    console.print(
+                        f"Nopecha API has {bal} credits remaining.",
+                        style="red1",
+                    )
             else:
-                bal = hcaptcha_solver.balance
-                console.print(
-                    f"Yescaptcha API has a balance of {bal}, which is approximately {round(bal/30)} hcaptcha solves.",
-                    style="red1",
-                )
+                hcaptcha_solver = YesCaptchaClient(api_key)
+                if hcaptcha_solver.balance == 0:
+                    console.print(
+                        "Yescaptcha API has no balance...",
+                        style="red1",
+                    )
+                    os._exit(0)
+                else:
+                    bal = hcaptcha_solver.balance
+                    console.print(
+                        f"Yescaptcha API has a balance of {bal}, which is approximately {round(bal/30)} hcaptcha solves.",
+                        style="red1",
+                    )
 
 
 

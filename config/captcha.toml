@@ -31,6 +31,10 @@
 # 2. To use this you will need to enable Image Captcha solver and rerun `setup.py`
 #    to install the required modules (won't be installed by default..)
 
+# -- Supported hCaptcha Solvers -- #
+# "yescaptcha" -> https://yescaptcha.com/i/MNaKrh
+# "nopecha"    -> https://nopecha.com
+
 # If possible, do keep an eye on for captchas, and don't blindly rely on solvers
 
 
@@ -46,11 +50,15 @@ enabled = false # Change this to true to enable
 [hcaptcha_solver]
 enabled = false # Change this to true to enable
 
-# Enter your API key from https://yescaptcha.com/i/MNaKrh
-# Leave empty if not using hCaptcha solver
+# Which solver to use: "yescaptcha" or "nopecha"
+solver = "yescaptcha"
+
+# Enter your API key for the chosen solver
+# Yescaptcha: https://yescaptcha.com/i/MNaKrh
+# Nopecha:    https://nopecha.com/api
 api_key = ""
 
-# How may times to retry incase of failures.
+# How many times to retry in case of failures.
 # Recommended -> 3
 retries = 3
 
